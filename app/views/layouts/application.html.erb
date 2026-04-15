@@ -26,6 +26,17 @@
   </head>
 
   <body>
+      <div class="fixed top-5 right-5 z-[100] flex flex-col gap-3">
+          <% flash.each do |type, message| %>
+        <div class="flex items-center gap-3 px-6 py-4 rounded-2xl shadow-2xl border transition-all animate-bounce-in
+                <%= type == 'notice' ? 'bg-emerald-50 border-emerald-100 text-emerald-800' : 'bg-red-50 border-red-100 text-red-800' %>">
+            <div class="w-6 h-6 flex items-center justify-center rounded-full <%= type == 'notice' ? 'bg-emerald-500' : 'bg-red-500' %> text-white text-xs">
+                <%= type == 'notice' ? '✓' : '!' %>
+            </div>
+        <p class="font-bold text-sm"><%= message %></p>
+        </div>
+        <% end %>
+      </div>
     <%= yield %>
   </body>
 </html>
