@@ -1,15 +1,13 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  title: MyString
-  body: MyText
-  author_name: MyString
-  category: MyString
+  title: "Welcome Notice"
+  body: "This is a valid body for the first fixture notice."
+  author_name: "Shubham"
+  category: "General"
   pinned: false
 
 two:
-  title: MyString
-  body: MyText
-  author_name: MyString
-  category: MyString
-  pinned: false
+  title: "Pinned Event"
+  body: "This is a valid body for the second fixture notice."
+  author_name: "Admin"
+  category: "Event"
+  pinned: true

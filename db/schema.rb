@@ -12,7 +12,6 @@
 
 ActiveRecord::Schema[8.1].define(version: 2026_04_15_063403) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_catalog.adminpack"
   enable_extension "pg_catalog.plpgsql"
 
   create_table "notices", force: :cascade do |t|

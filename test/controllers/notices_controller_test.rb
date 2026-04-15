@@ -17,9 +17,14 @@ class NoticesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create notice" do
     assert_difference("Notice.count") do
-      post notices_url, params: { notice: { author_name: @notice.author_name, body: @notice.body, category: @notice.category, pinned: @notice.pinned, title: @notice.title } }
-    end
-
+      post notices_url, params: { notice: { 
+        title: "Valid Title", 
+        body: "Valid body text that is long enough", 
+        author_name: "Test Author", 
+        category: "General", 
+        pinned: false 
+      } }
+    end # Closed the block here correctly
     assert_redirected_to notice_url(Notice.last)
   end
 
@@ -34,7 +39,11 @@ class NoticesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update notice" do
-    patch notice_url(@notice), params: { notice: { author_name: @notice.author_name, body: @notice.body, category: @notice.category, pinned: @notice.pinned, title: @notice.title } }
+    patch notice_url(@notice), params: { notice: { 
+      title: "Updated Title", 
+      category: "Job" 
+    } }
+    # Removed the extra 'end' that was here
     assert_redirected_to notice_url(@notice)
   end
 
@@ -42,7 +51,6 @@ class NoticesControllerTest < ActionDispatch::IntegrationTest
     assert_difference("Notice.count", -1) do
       delete notice_url(@notice)
     end
-
     assert_redirected_to notices_url
   end
 end
