@@ -9,6 +9,7 @@ A full-stack Ruby on Rails application for managing community notices, featuring
 - Ruby 3.2+
 - PostgreSQL
 - Bundler
+- Rails: 8.1.3
 
 ---
 
@@ -42,7 +43,12 @@ A full-stack Ruby on Rails application for managing community notices, featuring
    ruby bin/rails server
    ```
 
-5. **Run tests:**
+5. Access the application:
+   Once the server is running, open your browser and navigate to:
+   http://localhost:3000
+   (The root route is configured to lead directly to the Notices dashboard)
+
+6. **Run tests:**
 
    ```bash
    ruby bin/rails test
