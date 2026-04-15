@@ -3,7 +3,16 @@ class NoticesController < ApplicationController
 
   # GET /notices or /notices.json
   def index
-    @notices = Notice.ordered
+
+  @notices = Notice.ordered
+
+  # Apply the category filter if the user clicked a category button
+  if params[:category].present?
+    @notices = @notices.where(category: params[:category])
+  end
+
+  # This pulls unique categories from the DB to build your filter UI buttons
+  @categories = Notice.pluck(:category).uniq.reject(&:blank?)
   end
 
   # GET /notices/1 or /notices/1.json
@@ -25,7 +34,7 @@ class NoticesController < ApplicationController
 
     respond_to do |format|
       if @notice.save
-        format.html { redirect_to @notice, notice: "Notice was successfully created." }
+        format.html { redirect_to @notice, notice: "Notice was successfully posted." }
         format.json { render :show, status: :created, location: @notice }
       else
         format.html { render :new, status: :unprocessable_entity }

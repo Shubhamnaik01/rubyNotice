@@ -11,26 +11,44 @@
           class: "bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all transform hover:-translate-y-1" %>
     </header>
 
-    <div id="notices" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-  <% if @notices.any? %>
-    <% @notices.each do |notice| %>
-      <%= render notice %>
-    <% end %>
-  <% else %>
-    <%# This section only shows when the database is empty %>
-    <div class="col-span-full py-24 flex flex-col items-center justify-center bg-white rounded-[32px] border-2 border-dashed border-slate-200 shadow-sm">
-      <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center text-4xl mb-6">
-        📢
-      </div>
-      <h3 class="text-2xl font-bold text-slate-900 mb-2">The board is crystal clear</h3>
-      <p class="text-slate-500 mb-8 text-center max-w-sm">
-        No announcements have been posted yet. Be the first to share an update with the team!
-      </p>
-      <%= link_to 'Create Your First Notice', new_notice_path, 
-          class: "bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-10 rounded-2xl shadow-xl shadow-indigo-100 transition-all active:scale-95" %>
+    <%# --- Category Filter Bar --- %>
+    <div class="mb-10 flex flex-wrap items-center gap-3">
+      <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mr-2">Filter by:</span>
+      
+      <%# "All" Button - Highlighted if no category param exists %>
+      <%= link_to "All", notices_path, 
+          class: "px-6 py-2 rounded-full text-sm font-bold transition-all border #{params[:category].blank? ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'}" %>
+
+      <%# Dynamic Category Buttons from @categories set in controller %>
+      <% @categories.each do |category| %>
+        <%= link_to category, notices_path(category: category), 
+            class: "px-6 py-2 rounded-full text-sm font-bold transition-all border #{params[:category] == category ? 'bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-100' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'}" %>
+      <% end %>
     </div>
-  <% end %>
-</div>
+    <%# --- End of Filter Bar --- %>
+
+    <div id="notices" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% if @notices.any? %>
+        <% @notices.each do |notice| %>
+          <%= render notice %>
+        <% end %>
+      <% else %>
+        <div class="col-span-full py-24 flex flex-col items-center justify-center bg-white rounded-[32px] border-2 border-dashed border-slate-200 shadow-sm">
+          <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center text-4xl mb-6">
+            📢
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900 mb-2">
+            <%= params[:category].present? ? "No #{params[:category]} notices found" : "The board is crystal clear" %>
+          </h3>
+          <p class="text-slate-500 mb-8 text-center max-w-sm">
+            <%= params[:category].present? ? "Try selecting a different category or view all notices." : "No announcements have been posted yet. Be the first to share an update!" %>
+          </p>
+          <%= link_to params[:category].present? ? 'Clear Filters' : 'Create Your First Notice', 
+              params[:category].present? ? notices_path : new_notice_path, 
+              class: "bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-10 rounded-2xl shadow-xl shadow-indigo-100 transition-all active:scale-95" %>
+        </div>
+      <% end %>
+    </div>
 
   </div>
 </div>

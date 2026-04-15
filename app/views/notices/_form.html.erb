@@ -16,9 +16,12 @@
       <%= form.text_field :author_name, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all" %>
     </div>
     <div class="space-y-2">
-      <%= form.label :category, class: "block text-xs font-bold uppercase tracking-widest text-slate-400 ml-1" %>
-      <%= form.text_field :category, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all" %>
-    </div>
+      <%= form.label :category, class: "text-sm font-bold text-slate-700 ml-1" %>
+      <%= form.select :category, 
+          Notice::ALLOWED_CATEGORIES, 
+          { prompt: "Select a category" }, 
+          class: "block w-full px-4 py-4 bg-slate-50 border-none rounded-2xl focus:ring-2 focus:ring-indigo-500 font-medium transition-all" %>
+      </div>
   </div>
 
   <div class="space-y-2">
