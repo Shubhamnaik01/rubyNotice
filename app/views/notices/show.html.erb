@@ -1,10 +1,71 @@
-<p style="color: green"><%= notice %></p>
+<div class="min-h-screen bg-slate-50 py-12 px-4">
+  <div class="max-w-3xl mx-auto">
+    
+    <div class="mb-8">
+      <%= link_to "← Back to Notice Board", notices_path, class: "text-slate-500 hover:text-indigo-600 font-medium transition-colors" %>
+    </div>
 
-<%= render @notice %>
+    <article class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+      <div class="p-8 md:p-12">
+        
+        <div class="flex items-center justify-between mb-6">
+          <span class="px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-bold uppercase tracking-widest">
+            <%= @notice.category %>
+          </span>
+          <% if @notice.pinned? %>
+            <span class="flex items-center gap-2 text-amber-600 font-bold text-sm bg-amber-50 px-3 py-1 rounded-lg">
+              📌 Pinned Notice
+            </span>
+          <% end %>
+        </div>
 
-<div>
-  <%= link_to "Edit this notice", edit_notice_path(@notice) %> |
-  <%= link_to "Back to notices", notices_path %>
+        <h1 class="text-4xl font-black text-slate-900 mb-6 leading-tight">
+          <%= @notice.title %>
+        </h1>
 
-  <%= button_to "Destroy this notice", @notice, method: :delete %>
+        <div class="flex items-center gap-4 mb-10 pb-6 border-b border-slate-100">
+          <div class="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-500">
+            <%= @notice.author_name[0].upcase %>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-slate-800"><%= @notice.author_name %></p>
+            <p class="text-xs text-slate-400">Posted on <%= @notice.created_at.strftime("%B %d, %Y") %></p>
+          </div>
+        </div>
+
+        <div class="prose prose-slate max-w-none">
+          <p class="text-slate-600 text-lg leading-relaxed whitespace-pre-wrap">
+            <%= @notice.body %>
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 px-8 py-6 border-t border-slate-100 flex flex-col sm:flex-row gap-4 justify-between items-center">
+  <div class="flex items-center gap-4 w-full sm:w-auto">
+    <%# Edit Button: White/Indigo style %>
+    <%= link_to edit_notice_path(@notice), 
+        class: "flex-1 sm:flex-none text-center bg-white border border-slate-200 px-6 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm active:scale-[0.98]" do %>
+      Edit Notice
+    <% end %>
+    
+    <%# Delete Button: Red/Danger style %>
+    <%= button_to @notice, 
+        method: :delete, 
+        form: { 
+          data: { turbo_confirm: "Are you sure you want to remove this notice?" },
+          class: "flex-1 sm:flex-none" # This ensures the form doesn't collapse
+        },
+        class: "w-full bg-red-50 text-red-600 border border-red-100 px-6 py-2.5 rounded-xl font-bold hover:bg-red-600 hover:text-white transition-all shadow-sm cursor-pointer active:scale-[0.98]" do %>
+      Delete Notice
+    <% end %>
+  </div>
+
+  <%# Optional: Add a "Last Updated" timestamp for extra detail %>
+  <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">
+    Last updated: <%= @notice.updated_at.strftime("%H:%M %p") %>
+  </span>
+</div>
+    </article>
+
+  </div>
 </div>

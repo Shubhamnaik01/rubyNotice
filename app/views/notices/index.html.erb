@@ -1,16 +1,21 @@
-<p style="color: green"><%= notice %></p>
+<div class="min-h-screen bg-slate-50 py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    
+    <header class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+      <div>
+        <h1 class="text-4xl font-black text-slate-900 tracking-tight">RubyNotice Board</h1>
+        <p class="text-slate-500 mt-2 font-medium">Internal updates and announcements</p>
+      </div>
+      
+      <%= link_to 'Create New Notice', new_notice_path, 
+          class: "bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all transform hover:-translate-y-1" %>
+    </header>
 
-<% content_for :title, "Notices" %>
+    <div id="notices" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% @notices.each do |notice| %>
+        <%= render notice %>
+      <% end %>
+    </div>
 
-<h1>Notices</h1>
-
-<div id="notices">
-  <% @notices.each do |notice| %>
-    <%= render notice %>
-    <p>
-      <%= link_to "Show this notice", notice %>
-    </p>
-  <% end %>
+  </div>
 </div>
-
-<%= link_to "New notice", new_notice_path %>
