@@ -52,7 +52,7 @@ class NoticesController < ApplicationController
     @notice.destroy!
 
     respond_to do |format|
-      format.html { redirect_to notices_path, notice: "Notice was successfully destroyed.", status: :see_other }
+      format.html { redirect_to notices_path, notice: "Notice was successfully deleted.", status: :see_other }
       format.json { head :no_content }
     end
   end
