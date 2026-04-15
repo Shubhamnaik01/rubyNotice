@@ -1,9 +1,8 @@
-<%= form_with(model: notice) do |form| %>
+<%= form_with(model: notice, class: "space-y-6") do |form| %>
   <% if notice.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(notice.errors.count, "error") %> prohibited this notice from being saved:</h2>
-
-      <ul>
+    <div class="p-4 rounded-xl bg-red-50 border border-red-100 mb-6 text-sm text-red-700">
+      <h2 class="font-bold mb-2"><%= pluralize(notice.errors.count, "error") %> found:</h2>
+      <ul class="list-disc list-inside space-y-1">
         <% notice.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -11,32 +10,33 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :title, style: "display: block" %>
-    <%= form.text_field :title %>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="space-y-2">
+      <%= form.label :author_name, "Author Name", class: "block text-xs font-bold uppercase tracking-widest text-slate-400 ml-1" %>
+      <%= form.text_field :author_name, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all" %>
+    </div>
+    <div class="space-y-2">
+      <%= form.label :category, class: "block text-xs font-bold uppercase tracking-widest text-slate-400 ml-1" %>
+      <%= form.text_field :category, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all" %>
+    </div>
   </div>
 
-  <div>
-    <%= form.label :body, style: "display: block" %>
-    <%= form.textarea :body %>
+  <div class="space-y-2">
+    <%= form.label :title, class: "block text-xs font-bold uppercase tracking-widest text-slate-400 ml-1" %>
+    <%= form.text_field :title, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all font-semibold" %>
   </div>
 
-  <div>
-    <%= form.label :author_name, style: "display: block" %>
-    <%= form.text_field :author_name %>
+  <div class="space-y-2">
+    <%= form.label :body, class: "block text-xs font-bold uppercase tracking-widest text-slate-400 ml-1" %>
+    <%= form.text_area :body, rows: 5, class: "w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 outline-none transition-all resize-none" %>
   </div>
 
-  <div>
-    <%= form.label :category, style: "display: block" %>
-    <%= form.text_field :category %>
+  <div class="flex items-center gap-4 p-4 rounded-2xl bg-amber-50 border border-amber-100 transition-all hover:bg-amber-100/50">
+    <%= form.check_box :pinned, class: "w-5 h-5 text-indigo-600 border-slate-300 rounded-lg focus:ring-indigo-500 cursor-pointer" %>
+    <%= form.label :pinned, "Pin this notice to the top", class: "text-sm font-bold text-amber-900 cursor-pointer" %>
   </div>
 
-  <div>
-    <%= form.label :pinned, style: "display: block" %>
-    <%= form.checkbox :pinned %>
-  </div>
-
-  <div>
-    <%= form.submit %>
+  <div class="pt-4">
+    <%= form.submit class: "w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-indigo-100 transition-all transform active:scale-[0.98] cursor-pointer" %>
   </div>
 <% end %>
