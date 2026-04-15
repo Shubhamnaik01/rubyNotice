@@ -12,10 +12,25 @@
     </header>
 
     <div id="notices" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <% @notices.each do |notice| %>
-        <%= render notice %>
-      <% end %>
+  <% if @notices.any? %>
+    <% @notices.each do |notice| %>
+      <%= render notice %>
+    <% end %>
+  <% else %>
+    <%# This section only shows when the database is empty %>
+    <div class="col-span-full py-24 flex flex-col items-center justify-center bg-white rounded-[32px] border-2 border-dashed border-slate-200 shadow-sm">
+      <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center text-4xl mb-6">
+        📢
+      </div>
+      <h3 class="text-2xl font-bold text-slate-900 mb-2">The board is crystal clear</h3>
+      <p class="text-slate-500 mb-8 text-center max-w-sm">
+        No announcements have been posted yet. Be the first to share an update with the team!
+      </p>
+      <%= link_to 'Create Your First Notice', new_notice_path, 
+          class: "bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-10 rounded-2xl shadow-xl shadow-indigo-100 transition-all active:scale-95" %>
     </div>
+  <% end %>
+</div>
 
   </div>
 </div>
